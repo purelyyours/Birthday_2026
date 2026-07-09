@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Chittiluu ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#ffe3ee;
+    --blush-deep:#ffc3da;
+    --lavender:#e9defb;
+    --lavender-deep:#d3bff2;
+    --rosegold:#e3ab9e;
+    --rosegold-light:#f3d2c6;
+    --cream:#fff8f4;
+    --plum:#3d1f3a;
+    --plum-soft:#7a4d72;
+    --gold:#eec27a;
+    --white:#ffffff;
+    --glass: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.65);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    color:var(--plum);
+    background: linear-gradient(160deg, var(--blush) 0%, var(--lavender) 45%, var(--cream) 100%);
+    background-size: 300% 300%;
+    animation: driftBg 24s ease infinite;
+    overflow-x:hidden;
+    position:relative;
+  }
+  @keyframes driftBg{
+    0%{background-position:0% 20%;}
+    50%{background-position:100% 80%;}
+    100%{background-position:0% 20%;}
+  }
+  h1,h2,h3{ font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacing:0.5px; }
+  .section{ position:relative; padding:110px 6vw; z-index:2; }
+  .center{ text-align:center; }
+  .max-w{ max-width:820px; margin:0 auto; }
+
+  /* ambient glow blobs */
+  .blob{ position:fixed; border-radius:50%; filter:blur(70px); opacity:0.55; z-index:0; pointer-events:none; }
+  .blob1{ width:420px; height:420px; background:var(--blush-deep); top:-120px; left:-100px; animation: floatBlob 18s ease-in-out infinite; }
+  .blob2{ width:380px; height:380px; background:var(--lavender-deep); bottom:-140px; right:-120px; animation: floatBlob 22s ease-in-out infinite reverse; }
+  .blob3{ width:300px; height:300px; background:var(--rosegold-light); top:40%; left:60%; animation: floatBlob 26s ease-in-out infinite; }
+  @keyframes floatBlob{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(40px,-30px) scale(1.1); }
+  }
+
+  /* glass card */
+  .glass{
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 28px;
+    box-shadow: 0 8px 40px rgba(160,110,150,0.18);
+  }
+
+  /* floating hearts / petals / sparkles containers */
+  #ambient-layer{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .heart-float{ position:absolute; bottom:-60px; font-size:22px; opacity:0.85; animation: riseHeart linear forwards; will-change:transform,opacity; }
+  @keyframes riseHeart{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.9; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift,30px)) rotate(25deg); opacity:0; }
+  }
+  .petal-float{ position:absolute; top:-40px; font-size:18px; opacity:0.9; animation: fallPetal linear forwards; will-change:transform,opacity; }
+  @keyframes fallPetal{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0.95; }
+    100%{ transform: translateY(112vh) translateX(var(--drift,-40px)) rotate(300deg); opacity:0.15; }
+  }
+  .sparkle{ position:absolute; font-size:14px; color:var(--gold); animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; transform:scale(0.7); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+
+  /* music button */
+  #music-btn{
+    position:fixed; top:22px; right:22px; z-index:50;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid var(--glass-border);
+    background:var(--glass); backdrop-filter:blur(10px);
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; cursor:pointer; box-shadow:0 6px 20px rgba(160,110,150,0.25);
+    transition: transform 0.3s ease;
+  }
+  #music-btn:hover{ transform: scale(1.08); }
+
+  /* HERO */
+  #hero{ min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 6vw; }
+  .eyebrow{ font-size:14px; letter-spacing:4px; text-transform:uppercase; color:var(--plum-soft); margin-bottom:18px; opacity:0.85; }
+  #typed-title{ font-size:clamp(30px, 6vw, 64px); font-style:italic; color:var(--plum); line-height:1.2; min-height:1.4em; }
+  #typed-title .cursor{ display:inline-block; width:2px; background:var(--rosegold); margin-left:2px; animation: blink 0.8s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero-sub{ font-size:clamp(16px,2.2vw,20px); max-width:640px; margin:26px auto 40px; color:var(--plum-soft); line-height:1.7; }
+  .cta-btn{
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:17px;
+    padding:18px 42px; border-radius:50px; border:none; cursor:pointer;
+    color:#fff; background: linear-gradient(135deg, var(--rosegold), var(--gold));
+    box-shadow: 0 10px 30px rgba(220,160,150,0.5), 0 0 0 rgba(255,255,255,0);
+    position:relative; overflow:hidden;
+    animation: glowPulse 2.6s ease-in-out infinite;
+    letter-spacing:0.5px;
+  }
+  @keyframes glowPulse{
+    0%,100%{ box-shadow:0 10px 30px rgba(220,160,150,0.45); }
+    50%{ box-shadow:0 10px 46px rgba(238,194,122,0.75); }
+  }
+  .scroll-hint{ margin-top:60px; font-size:13px; letter-spacing:2px; color:var(--plum-soft); opacity:0.7; }
+
+  /* FULLSCREEN OVERLAY */
+  #love-overlay{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background: radial-gradient(circle at 50% 40%, rgba(255,227,238,0.97), rgba(233,222,251,0.98));
+    opacity:0; pointer-events:none; transition: opacity 1.4s ease;
+  }
+  #love-overlay.show{ opacity:1; pointer-events:all; }
+  #love-overlay h2{ font-size:clamp(28px,5vw,54px); font-style:italic; color:var(--plum); padding:0 20px; }
+
+  /* WISH CARD */
+  .wish-card{ padding:60px 8vw; max-width:760px; margin:0 auto; position:relative; }
+  .wish-card::before{
+    content:'❤'; position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+    width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--rosegold),var(--gold));
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px;
+    box-shadow:0 8px 20px rgba(220,160,150,0.5);
+  }
+  .wish-card p{ font-size:17px; line-height:1.9; margin-bottom:16px; color:var(--plum-soft); }
+  .wish-card h3{ font-size:clamp(24px,3.4vw,34px); color:var(--plum); margin-bottom:22px; font-style:italic; }
+
+  /* LETTER */
+  .letter-card{ padding:60px 7vw; max-width:820px; margin:0 auto; }
+  .letter-card p{ font-size:16.5px; line-height:2; margin-bottom:18px; color:var(--plum-soft); text-align:left; }
+  .letter-signoff{ font-style:italic; font-size:20px; color:var(--plum); margin-top:30px; text-align:right; }
+
+  /* REASONS GRID */
+  .reasons-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; max-width:1100px; margin:50px auto 0; }
+  .flip-card{ perspective:1000px; height:150px; }
+  .flip-inner{ position:relative; width:100%; height:100%; text-align:center; transition: transform 0.7s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d; }
+  .flip-card:hover .flip-inner{ transform: rotateY(180deg); }
+  .flip-front,.flip-back{ position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; }
+  .flip-front{ background:var(--glass); border:1px solid var(--glass-border); }
+  .flip-front span.num{ font-size:12px; color:var(--plum-soft); opacity:0.7; margin-bottom:6px; letter-spacing:2px;}
+  .flip-front span.heart{ font-size:30px; }
+  .flip-back{ background:linear-gradient(135deg,var(--rosegold),var(--lavender-deep)); transform:rotateY(180deg); color:#fff; font-size:14.5px; font-weight:600; line-height:1.4; }
+
+  /* MISS YOU */
+  .miss-card{ padding:60px 7vw; max-width:820px; margin:0 auto; }
+  .miss-card p{ font-size:16.5px; line-height:1.95; margin-bottom:18px; color:var(--plum-soft); }
+
+  /* QUOTES */
+  #quote-box{ min-height:160px; display:flex; align-items:center; justify-content:center; max-width:760px; margin:40px auto 0; padding:20px; }
+  #quote-text{ font-size:clamp(20px,3vw,28px); font-style:italic; color:var(--plum); transition:opacity 1s ease; line-height:1.6; }
+
+  /* TIMELINE */
+  .timeline{ max-width:900px; margin:60px auto 0; position:relative; padding-left:0; }
+  .timeline::before{ content:''; position:absolute; left:50%; top:0; bottom:0; width:3px; background:linear-gradient(var(--rosegold),var(--lavender-deep)); transform:translateX(-50%); }
+  .t-item{ width:50%; padding:20px 40px; position:relative; opacity:0; transform:translateY(30px); transition:all 0.8s ease; }
+  .t-item.visible{ opacity:1; transform:translateY(0); }
+  .t-item:nth-child(odd){ left:0; text-align:right; }
+  .t-item:nth-child(even){ left:50%; text-align:left; }
+  .t-dot{ position:absolute; top:24px; width:16px; height:16px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 6px rgba(238,194,122,0.25); }
+  .t-item:nth-child(odd) .t-dot{ right:-8px; }
+  .t-item:nth-child(even) .t-dot{ left:-8px; }
+  .t-item h4{ font-size:20px; color:var(--plum); margin-bottom:8px; font-style:italic; }
+  .t-item p{ font-size:14.5px; color:var(--plum-soft); line-height:1.7; }
+
+  /* FUTURE */
+  .future-card{ padding:60px 7vw; max-width:820px; margin:0 auto; }
+  .future-card p{ font-size:16.5px; line-height:1.95; margin-bottom:18px; color:var(--plum-soft); }
+
+  /* ENDING */
+  #ending{ min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center; padding:60px 6vw; }
+  .ending-box{ max-width:760px; }
+  .ending-box h2{ font-size:clamp(28px,5vw,46px); font-style:italic; margin-bottom:26px; }
+  .ending-box p{ font-size:16.5px; line-height:2; color:var(--plum-soft); margin-bottom:10px; }
+  .ending-sign{ margin-top:36px; font-size:22px; font-style:italic; color:var(--plum); }
+
+  .section-title{ font-size:clamp(28px,4.5vw,42px); font-style:italic; margin-bottom:12px; }
+  .section-kicker{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--plum-soft); opacity:0.75; margin-bottom:10px; }
+
+  @media (max-width:720px){
+    .t-item{ width:100%; left:0 !important; text-align:left !important; padding-left:46px; padding-right:10px; }
+    .timeline::before{ left:12px; }
+    .t-item .t-dot{ left:4px !important; right:auto !important; }
+    .section{ padding:80px 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ambient-layer"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<button id="music-btn" aria-label="Toggle music">🔇</button>
+<audio id="bgm" loop preload="none">
+  <!-- Add your own romantic background track: replace the src below with a link to an mp3 file -->
+  <source src="" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="eyebrow">a love story, still being written</div>
+  <h1 id="typed-title"><span id="typed-text"></span><span class="cursor">&nbsp;</span></h1>
+  <p class="hero-sub">Every day with you is my favorite day. Today is the day the most beautiful person in my world was born.</p>
+  <div class="glass" id="days-counter" style="display:inline-block; padding:12px 26px; margin-bottom:34px; font-size:14px; letter-spacing:0.5px; color:var(--plum-soft);"></div>
+  <br>
+  <button class="cta-btn" id="open-heart">Open My Heart ❤️</button>
+  <div class="scroll-hint">scroll down, my love ↓</div>
+</section>
+
+<!-- FULLSCREEN LOVE OVERLAY -->
+<div id="love-overlay">
+  <h2>I Love You More Than Words Can Ever Explain.</h2>
+</div>
+
+<!-- BIRTHDAY WISH -->
+<section class="section center" id="wish">
+  <div class="glass wish-card">
+    <h3>Happy Birthday, My Dearest Chittiluu ❤️</h3>
+    <p>Today isn't just another day. Today is the day that brought the most beautiful soul into this world — the day that unknowingly changed my entire life forever.</p>
+    <p>You are my happiness. You are my peace. You are my comfort. You are my favorite notification. You are my safe place. You are my home.</p>
+    <p>I pray this birthday fills your life with endless happiness, laughter, good health, success, and beautiful memories.</p>
+    <p>No matter where life takes us, my heart will always choose you.</p>
+    <p style="font-style:italic; color:var(--plum); font-size:19px;">Happy Birthday, My Love.</p>
+  </div>
+</section>
+
+<!-- LONG LETTER -->
+<section class="section" id="letter">
+  <div class="center" style="margin-bottom:10px;">
+    <div class="section-kicker">a letter, just for you</div>
+    <h2 class="section-title">Everything I've Never Said Enough</h2>
+  </div>
+  <div class="glass letter-card" id="letter-content"></div>
+</section>
+
+<!-- REASONS -->
+<section class="section center" id="reasons">
+  <div class="section-kicker">fifty and counting</div>
+  <h2 class="section-title">50 Reasons I Love You</h2>
+  <p style="color:var(--plum-soft); max-width:600px; margin:10px auto 0;">Hover each card. There's a little truth hiding on the other side.</p>
+  <div class="reasons-grid" id="reasons-grid"></div>
+</section>
+
+<!-- MISS YOU -->
+<section class="section center" id="missyou">
+  <div class="section-kicker">the quiet hours</div>
+  <h2 class="section-title">I Miss You More Than You Know</h2>
+  <div class="glass miss-card">
+    <p>I miss your smile — the one that shows up before you even mean for it to, the one that has somehow become the warmest thing I know.</p>
+    <p>I miss talking to you about absolutely nothing, and somehow it always turning into everything.</p>
+    <p>I miss spending time together, doing nothing in particular, and it still being the best part of my day.</p>
+    <p>I miss holding your hand — that small, quiet thing that has always made the world feel steadier.</p>
+    <p>I miss seeing you happy in person, not just hearing it in your voice through a screen.</p>
+    <p>I miss hearing you laugh — the real one, the one you can't hold back.</p>
+    <p>I miss your presence — the way a room simply feels different when you're in it.</p>
+    <p style="font-style:italic; color:var(--plum);">But distance has never once made me love you less. If anything, it has taught me how deep this love actually runs — because missing you this much, this constantly, is just proof of how completely you live in my heart.</p>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="section center" id="quotes">
+  <div class="section-kicker">little truths</div>
+  <h2 class="section-title">Love, In Thirty Lines</h2>
+  <div id="quote-box"><p id="quote-text"></p></div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section center" id="timeline-section">
+  <div class="section-kicker">our story so far</div>
+  <h2 class="section-title">A Timeline of Us</h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- OUR FUTURE -->
+<section class="section center" id="future">
+  <div class="section-kicker">what's still ahead</div>
+  <h2 class="section-title">Our Future</h2>
+  <div class="glass future-card">
+    <p>I imagine us traveling together — getting lost in cities we can't pronounce, taking too many photos, and somehow always finding our way back to each other's side.</p>
+    <p>I imagine us watching sunsets from places we haven't even found yet, saying nothing at all because nothing needs to be said.</p>
+    <p>I imagine holding your hand through ordinary Tuesdays and extraordinary ones alike, because with you, both feel the same kind of magic.</p>
+    <p>I imagine building a home with you — not just walls and a roof, but a place that feels like us, filled with your laugh and my terrible jokes.</p>
+    <p>I imagine growing old together, still choosing each other on the days that are hard and the days that are easy.</p>
+    <p>And I imagine celebrating every single birthday from now on, together — no distance, no goodbyes, just you, me, and a thousand more candles to blow out.</p>
+  </div>
+</section>
+
+<!-- ENDING -->
+<section id="ending">
+  <div class="ending-box">
+    <h2>Happy Birthday My Chittiluu ❤️</h2>
+    <p>No matter how many birthdays pass...<br>No matter how much time changes...<br>No matter where life takes us...</p>
+    <p>I promise —<br>I will love you.<br>I will respect you.<br>I will support you.<br>I will protect your smile.<br>I will celebrate every success.<br>I will stand beside you through every challenge.</p>
+    <p>Thank you for existing.<br>Thank you for loving me.<br>Thank you for making my world brighter.</p>
+    <p style="font-style:italic;">You are the most beautiful chapter of my life.</p>
+    <p style="font-style:italic;">Happy Birthday once again, my love. I love you endlessly.</p>
+    <div class="ending-sign">Forever Yours,<br>❤️ Venu</div>
+  </div>
+</section>
+
+<script>
+/* ---------- Typing effect ---------- */
+const typedTarget = "Happy Birthday My Chittiluu ❤️🎂";
+const typedEl = document.getElementById('typed-text');
+let ti = 0;
+function typeStep(){
+  if(ti <= typedTarget.length){
+    typedEl.textContent = typedTarget.slice(0, ti);
+    ti++;
+    setTimeout(typeStep, 75);
+  }
+}
+typeStep();
+
+/* ---------- Days together counter ---------- */
+(function(){
+  const startDate = new Date(2026, 4, 22); // May 22, 2026
+  const now = new Date();
+  const diffDays = Math.max(0, Math.floor((now - startDate) / (1000*60*60*24)));
+  const counterEl = document.getElementById('days-counter');
+  if(counterEl){
+    counterEl.textContent = '💕 ' + diffDays + ' days of loving you — since May 22, 2026, nen epatinuncho chastana anukondiii...';
+  }
+})();
+
+/* ---------- Ambient floating hearts / petals / sparkles ---------- */
+const ambient = document.getElementById('ambient-layer');
+const heartEmojis = ['💖','💕','❤️','🩷','💗'];
+const petalEmojis = ['🌸','🌺','🌷'];
+
+function spawnHeart(burst){
+  const el = document.createElement('span');
+  el.className = 'heart-float';
+  el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  const left = Math.random()*100;
+  const size = 16 + Math.random()*20;
+  const dur = 6 + Math.random()*6;
+  const drift = (Math.random()*160 - 80) + 'px';
+  el.style.left = left + 'vw';
+  el.style.fontSize = size + 'px';
+  el.style.setProperty('--drift', drift);
+  el.style.animationDuration = dur + 's';
+  ambient.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+
+function spawnPetal(){
+  const el = document.createElement('span');
+  el.className = 'petal-float';
+  el.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  const left = Math.random()*100;
+  const size = 14 + Math.random()*16;
+  const dur = 9 + Math.random()*8;
+  const drift = (Math.random()*200 - 100) + 'px';
+  el.style.left = left + 'vw';
+  el.style.fontSize = size + 'px';
+  el.style.setProperty('--drift', drift);
+  el.style.animationDuration = dur + 's';
+  ambient.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+
+function spawnSparkles(){
+  for(let i=0;i<18;i++){
+    const el = document.createElement('span');
+    el.className = 'sparkle';
+    el.textContent = '✨';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = Math.random()*100 + 'vh';
+    el.style.animationDelay = (Math.random()*3) + 's';
+    ambient.appendChild(el);
+  }
+}
+spawnSparkles();
+
+setInterval(spawnHeart, 900);
+setInterval(spawnPetal, 1500);
+
+/* ---------- Open My Heart button ---------- */
+const overlay = document.getElementById('love-overlay');
+const openBtn = document.getElementById('open-heart');
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('music-btn');
+let musicPlaying = false;
+
+openBtn.addEventListener('click', () => {
+  overlay.classList.add('show');
+  for(let i=0;i<50;i++){
+    setTimeout(() => spawnHeart(true), i*40);
+  }
+  if(bgm.src && bgm.src.trim() !== '' && !bgm.src.endsWith('#')){
+    bgm.play().then(()=>{ musicPlaying = true; musicBtn.textContent = '🔊'; }).catch(()=>{});
+  }
+  setTimeout(() => {
+    overlay.classList.remove('show');
+  }, 3800);
+});
+
+musicBtn.addEventListener('click', () => {
+  if(!bgm.src || bgm.src.trim()===''){ return; }
+  if(musicPlaying){
+    bgm.pause(); musicPlaying=false; musicBtn.textContent='🔇';
+  } else {
+    bgm.play().then(()=>{ musicPlaying=true; musicBtn.textContent='🔊'; }).catch(()=>{});
+  }
+});
+
+/* ---------- Long love letter ---------- */
+const letterParagraphs = [
+"My Chittiluu,",
+"I have started this letter more times than I can count, and every single time I run out of words before I run out of love — so please forgive me if this isn't perfect. It's honest, and that will have to be enough, because nothing I write could ever fully hold everything I feel for you.",
+"I love you. I love you in the ordinary, everyday way — good morning texts, the sound of your voice on a call, the way you send me a photo of something silly and expect me to laugh, and I always do. And I love you in the enormous, overwhelming way too — the kind that sneaks up on me in the middle of an ordinary afternoon and makes me stop whatever I'm doing just to think about you.",
+"I miss you every single day. Not in a dramatic way, not in a way I perform for anyone — just quietly, constantly, the way you miss something that has become part of your own rhythm. I miss you in small moments: reaching for my phone to tell you something and then remembering you're not right beside me. I miss you in big moments too, the ones I wish I could share with you in person instead of through a screen. Distance has taught me that missing someone isn't the opposite of love — it's love with nowhere to go, and mine has nowhere to go but toward you.",
+"Every memory with you makes me smile, even the small, forgettable ones that shouldn't matter as much as they do. The way you get a little too invested in things you care about. The way you argue your point like your life depends on it, and somehow still make me smile while you're doing it. The way you get shy about compliments but secretly want to hear them again. I collect these memories like they're precious, because they are. You have given me so many of them, and I hold onto every one.",
+"Your voice makes everything better. I don't know how to explain it any more simply than that. On the hardest days, hearing you say my name changes something in my chest — it softens things, it steadies things. Even when you're tired, even when you're upset, even when you're just talking about your day, your voice is the sound my heart recognizes as home.",
+"I dream about our future together more than I probably admit out loud. I imagine the small things — cooking together badly and laughing about it, falling asleep mid-conversation, arguing over what to watch and neither of us actually caring. And I imagine the big things too — building a life that is unmistakably ours, one built on trust, patience, and the kind of love that doesn't need to be loud to be real.",
+"I am so proud of you. Proud of how hard you try, even when things are difficult. Proud of how you keep showing up for the people you love. Proud of the way you carry your dreams — sometimes quietly, sometimes uncertainly, but always forward. You don't give yourself enough credit for how strong you are, so let me say it as many times as it takes until you believe it too: I am proud of you, today and every day.",
+"I am endlessly thankful for you. Thankful that out of every possible version of my life, this is the one where I get to know you. Thankful for your patience with me, for the way you forgive easily, for the way you choose gentleness even when you have every right not to. You didn't have to be this good to me, and yet you are, every single time.",
+"I feel lucky in a way that's hard to put into words. Lucky that someone like you exists at all, and luckier still that you chose to let me into your life. I don't take that lightly. I know love like this isn't guaranteed to anyone, and I never want to treat what we have as something ordinary, because it isn't.",
+"Little things remind me of you constantly — a song, a color, a random word, a shade of pink in the sky. My mind finds its way back to you without even trying. It's not that I'm looking for reminders of you; it's that you've somehow woven yourself into the background of my entire life, so everything eventually leads back to you.",
+"You changed my life, Chittiluu, in ways I'm still discovering. You've made me softer, more patient, more willing to hope for good things. You've shown me what it feels like to be truly cared for, without conditions, without games — just steady, simple care. I don't think I was this version of myself before you. You brought this out of me.",
+"I cannot imagine my life without you, and I don't want to try. When I picture the years ahead, you are simply there — not as an afterthought, but as the center of the picture. Every plan I make quietly includes you, even the ones I haven't said out loud yet.",
+"So here are my promises to you, and I intend to keep every one of them. I promise to always support you — in the choices that make sense to everyone else, and especially in the ones that only make sense to you. I promise to always protect you, not by controlling your world, but by making sure you always have somewhere safe to land. I promise to always make you smile, even on days when the world makes that hard to do. And I promise to celebrate every birthday together from here on — no matter what year it is, no matter what else is happening, I will always show up for this day, because it is the day you were given to the world, and to me.",
+"Thank you for being exactly who you are. Thank you for loving me the way you do — patiently, honestly, completely. Thank you for letting me love you back.",
+"Happy birthday, my Chittiluu. I love you more today than I did yesterday, and I already know tomorrow will prove that wrong again.",
+"I will keep choosing you in every lifetime."
+];
+
+const letterContainer = document.getElementById('letter-content');
+letterParagraphs.forEach((p, i) => {
+  const para = document.createElement('p');
+  para.textContent = p;
+  if(i === 0 || i === letterParagraphs.length -1){
+    para.style.fontStyle = 'italic';
+    para.style.color = 'var(--plum)';
+    para.style.fontSize = '19px';
+  }
+  letterContainer.appendChild(para);
+});
+
+/* ---------- 50 Reasons ---------- */
+const reasons = [
+"Your smile","Your kindness","Your laugh","Your cute anger","Your caring heart",
+"Your honesty","The way you call my name","Your beautiful eyes","Your hugs","Your dreams",
+"Your innocence","Your strength","The way you listen","Your patience with me","Your voice on tired days",
+"How you remember tiny details","Your stubbornness (yes, even that)","Your ambition","The way you say sorry first",
+"Your handwriting","How you care for people you love","Your sense of humor","Your comfort in silence",
+"How you get excited over small things","Your loyalty","Your bravery","Your softness underneath it all",
+"How you never give up on people","Your curiosity","Your confidence","The way you fight for what's right",
+"Your generosity","How you make everyone feel welcome","Your playful teasing","The way you say my name when you're annoyed",
+"Your intelligence","How you always try your best","Your compassion","The way your eyes light up when you're happy",
+"Your resilience","How you forgive easily","Your dedication","The way you care for your family",
+"Your calmness in chaos","How you make ordinary days feel special","Your honesty even when it's hard",
+"The way you believe in me","Your warmth","Your beautiful heart",
+"Everything about you"
+];
+
+const reasonsGrid = document.getElementById('reasons-grid');
+reasons.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+  card.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front">
+        <span class="num">REASON ${String(i+1).padStart(2,'0')}</span>
+        <span class="heart">❤️</span>
+      </div>
+      <div class="flip-back">${r}</div>
+    </div>`;
+  reasonsGrid.appendChild(card);
+});
+
+/* ---------- 30 Quotes rotating ---------- */
+const quotes = [
+"Loving you is the softest kind of home I've ever known.",
+"You are the reason my heart learned how to hope again.",
+"Every love song makes a little more sense since I met you.",
+"My favorite place in the world is wherever your laugh is.",
+"You didn't just enter my life, you rearranged it — gently, completely.",
+"Distance is just proof that love doesn't need to be nearby to be real.",
+"If missing you was a language, I'd be fluent by now.",
+"You are the calm I didn't know I was searching for.",
+"Loving you feels less like falling and more like finally landing.",
+"I fall for you a little more every ordinary day.",
+"You are my favorite thought on my busiest days.",
+"Some people search a lifetime for what I found in you.",
+"You are proof that some things really are worth waiting for.",
+"My heart chose you once, and it keeps choosing you every day since.",
+"You are the softest chapter in the story of my life.",
+"With you, even silence feels like a conversation.",
+"You turned an ordinary life into one worth writing about.",
+"I don't need forever to know this is real — but I'd still like forever with you.",
+"You are the reason I believe in quiet, steady love.",
+"Even on my hardest days, thinking of you feels like sunlight.",
+"You are not just loved, you are cherished.",
+"Every version of my future has you standing somewhere in it.",
+"I have loved you in small moments and I will love you in big ones too.",
+"You are the kind of love people write poems about, and still fall short.",
+"My heart has never felt safer than it does with you.",
+"You are proof that love doesn't have to be loud to be everything.",
+"Some hearts just recognize each other, mine recognized yours instantly.",
+"You are my favorite 'good morning' and my favorite 'goodnight'.",
+"I could search the whole world and still come back choosing you.",
+"You are the love I didn't know I was allowed to have — and I'm never letting it go."
+];
+const quoteText = document.getElementById('quote-text');
+let qi = 0;
+function showQuote(){
+  quoteText.style.opacity = 0;
+  setTimeout(()=>{
+    quoteText.textContent = '“' + quotes[qi] + '”';
+    quoteText.style.opacity = 1;
+    qi = (qi+1) % quotes.length;
+  }, 500);
+}
+showQuote();
+setInterval(showQuote, 4200);
+
+/* ---------- Timeline ---------- */
+const timelineData = [
+  {title:"May 22, 2026 ❤️", text:"The day our story began. An ordinary date on a calendar that quietly became the most important one in my life."},
+  {title:"Every Beautiful Memory Since", text:"Every laugh we shared, every call that ran too long, every message that made a normal moment feel special."},
+  {title:"Every Smile", text:"The small, unplanned ones — the kind that showed up because of something only we understood."},
+  {title:"Your Birthday 🎂", text:"Today. The day I get to celebrate you — the most important person in my world."},
+  {title:"Forever Together 💍", text:"Whatever comes next, I want it standing right beside you."}
+];
+const timelineEl = document.getElementById('timeline');
+timelineData.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 't-item';
+  div.innerHTML = `<div class="t-dot"></div><h4>${item.title}</h4><p>${item.text}</p>`;
+  timelineEl.appendChild(div);
+});
+
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+}, {threshold:0.3});
+document.querySelectorAll('.t-item').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
